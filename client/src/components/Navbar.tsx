@@ -36,14 +36,16 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium transition-colors hover:text-accent uppercase tracking-wider ${
-                  location === link.href ? "text-accent border-b-2 border-accent" : "text-white/80"
+                  location === link.href
+                    ? "text-accent border-b-2 border-accent"
+                    : "text-white/80"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
             <Link href="/contact">
-              <Button className="bg-accent hover:bg-accent/90 text-primary font-bold uppercase tracking-wide">
+              <Button className="border-white/30 bg-accent/10 !text-white font-bold hover:bg-accent/90 text-primary font-bold uppercase tracking-wide">
                 Get a Quote
               </Button>
             </Link>
@@ -55,7 +57,11 @@ export function Navbar() {
               onClick={() => setIsOpen(!isOpen)}
               className="text-white hover:text-accent transition-colors p-2"
             >
-              {isOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
+              {isOpen ? (
+                <X className="h-8 w-8" />
+              ) : (
+                <Menu className="h-8 w-8" />
+              )}
             </button>
           </div>
         </div>
