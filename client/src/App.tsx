@@ -11,6 +11,7 @@ import Portfolio from "@/pages/Portfolio";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
+import CodChatCTA from "@/components/ui/CodChatCTA";
 
 // Helper to wrap pages with layout
 const Layout = ({ children }: { children: React.ReactNode }) => (
@@ -25,19 +26,33 @@ function Router() {
   return (
     <Switch>
       <Route path="/">
-        <Layout><Home /></Layout>
+        <Layout>
+          <Home />
+        </Layout>
       </Route>
       <Route path="/services">
-        <Layout><Services /></Layout>
+        <Layout>
+          <Services />
+          <CodChatCTA />
+        </Layout>
       </Route>
       <Route path="/portfolio">
-        <Layout><Portfolio /></Layout>
+        <Layout>
+          <Portfolio />
+          <CodChatCTA />
+        </Layout>
       </Route>
       <Route path="/about">
-        <Layout><About /></Layout>
+        <Layout>
+          <About />
+          <CodChatCTA />
+        </Layout>
       </Route>
       <Route path="/contact">
-        <Layout><Contact /></Layout>
+        <Layout>
+          <Contact />
+          <CodChatCTA />
+        </Layout>
       </Route>
       <Route component={NotFound} />
     </Switch>
