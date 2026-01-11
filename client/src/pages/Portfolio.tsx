@@ -1,130 +1,219 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const projects = [
-  {
-    id: 1,
-    title: "Modern Kitchen Renovation",
-    category: "Kitchen",
-    image: "https://images.unsplash.com/photo-1556912173-3db9963eecc4?q=80&w=2070&auto=format&fit=crop",
-    tags: ["Cabinetry", "Lighting", "Flooring"]
-  },
-  {
-    id: 2,
-    title: "Master Bathroom Spa",
-    category: "Bathroom",
-    image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=2070&auto=format&fit=crop",
-    tags: ["Tile Work", "Plumbing", "Design"]
-  },
-  {
-    id: 3,
-    title: "Outdoor Living Space",
-    category: "Exterior",
-    image: "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?q=80&w=2070&auto=format&fit=crop",
-    tags: ["Decking", "Landscaping", "Patio"]
-  },
-  {
-    id: 4,
-    title: "Corporate Office Remodel",
-    category: "Commercial",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
-    tags: ["Partitions", "Electrical", "HVAC"]
-  },
-  {
-    id: 5,
-    title: "Luxury Living Room",
-    category: "Interior",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974&auto=format&fit=crop",
-    tags: ["Painting", "Molding", "Flooring"]
-  },
-  {
-    id: 6,
-    title: "Custom Staircase",
-    category: "Carpentry",
-    image: "https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?q=80&w=1976&auto=format&fit=crop",
-    tags: ["Woodwork", "Railing", "Finish"]
-  }
+	{
+		id: 1,
+		title: "Modern Kitchen Renovation",
+		category: "Kitchen",
+		type: "image",
+		src: "https://images.unsplash.com/photo-1682888813913-e13f18692019?q=80&w=1170&auto=format&fit=crop",
+		tags: ["Cabinetry", "Lighting", "Flooring"],
+	},
+	{
+		id: 2,
+		title: "EV Charger Installation",
+		category: "Commercial",
+		type: "video",
+		src: "/videos/ev-charger-video.mp4",
+		tags: ["EV Charger", "Green Energy", "Commercial"],
+	},
+	{
+		id: 3,
+		title: "Commercial Lighting Setup",
+		category: "Commercial",
+		type: "video",
+		src: "/videos/commercial-light-setup.mp4",
+		tags: ["Lighting", "Electrical", "Office Setup"],
+	},
+	{
+		id: 4,
+		title: "Master Bathroom Spa",
+		category: "Bathroom",
+		type: "image",
+		src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=2070&auto=format&fit=crop",
+		tags: ["Tile Work", "Plumbing", "Design"],
+	},
+	{
+		id: 5,
+		title: "Outdoor Living Space",
+		category: "Exterior",
+		type: "image",
+		src: "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?q=80&w=2070&auto=format&fit=crop",
+		tags: ["Decking", "Landscaping", "Patio"],
+	},
+	{
+		id: 6,
+		title: "Corporate Office Remodel",
+		category: "Commercial",
+		type: "image",
+		src: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
+		tags: ["Partitions", "Electrical", "HVAC"],
+	},
+	{
+		id: 7,
+		title: "Luxury Living Room",
+		category: "Interior",
+		type: "image",
+		src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974&auto=format&fit=crop",
+		tags: ["Painting", "Molding", "Flooring"],
+	},
+	{
+		id: 8,
+		title: "Custom Staircase",
+		category: "Carpentry",
+		type: "image",
+		src: "https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?q=80&w=1976&auto=format&fit=crop",
+		tags: ["Woodwork", "Railing", "Finish"],
+	},
 ];
 
-const categories = ["All", "Kitchen", "Bathroom", "Interior", "Exterior", "Commercial"];
+const categories = [
+	"All",
+	"Kitchen",
+	"Bathroom",
+	"Interior",
+	"Exterior",
+	"Commercial",
+];
 
 export default function Portfolio() {
-  const [filter, setFilter] = useState("All");
+	const [filter, setFilter] = useState("All");
+	const [index, setIndex] = useState(0);
 
-  const filteredProjects = projects.filter(
-    p => filter === "All" || p.category === filter
-  );
+	const filtered = projects.filter(
+		(p) => filter === "All" || p.category === filter
+	);
 
-  return (
-    <div className="min-h-screen bg-background pb-20">
-      <div className="bg-primary py-20 text-center relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-5xl font-display text-white mb-6">Our Work</h1>
-          <p className="text-xl text-white/70 max-w-2xl mx-auto">
-            Browse our portfolio of completed projects. We take pride in every detail.
-          </p>
-        </div>
-      </div>
+	const total = filtered.length;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wide transition-all ${
-                filter === cat
-                  ? "bg-accent text-primary shadow-lg scale-105"
-                  : "bg-white text-muted-foreground border border-border hover:border-accent hover:text-primary"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+	// Auto slide
+	useEffect(() => {
+		if (total <= 1) return;
+		const id = setInterval(() => {
+			setIndex((prev) => (prev + 1) % total);
+		}, 5500);
+		return () => clearInterval(id);
+	}, [total]);
 
-        {/* Grid */}
-        <motion.div 
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {filteredProjects.map((project) => (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              key={project.id}
-              className="group relative rounded-xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all"
-            >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <h3 className="text-white text-xl font-bold font-display mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  {project.title}
-                </h3>
-                <div className="flex flex-wrap gap-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
-                  {project.tags.map(tag => (
-                    <Badge key={tag} variant="secondary" className="bg-accent/90 text-primary font-bold hover:bg-accent">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  );
+	const next = () => setIndex((i) => (i + 1) % total);
+	const prev = () => setIndex((i) => (i - 1 + total) % total);
+
+	return (
+		<section className="min-h-screen bg-background pb-24">
+			{/* Header */}
+			<div className="bg-primary py-24 text-center relative">
+				<div className="absolute inset-0 bg-gradient-to-b from-black/30 to-transparent" />
+				<h1 className="text-5xl font-display text-white mb-6">Our Work</h1>
+				<p className="text-xl text-white/70 max-w-2xl mx-auto">
+					Browse our portfolio of completed projects.
+				</p>
+			</div>
+
+			{/* Filters */}
+			<div className="flex justify-center gap-3 mt-12 flex-wrap">
+				{categories.map((cat) => (
+					<button
+						key={cat}
+						onClick={() => {
+							setFilter(cat);
+							setIndex(0);
+						}}
+						className={`px-6 py-2 rounded-full text-sm font-bold uppercase transition ${
+							filter === cat
+								? "bg-accent text-primary shadow-lg scale-105"
+								: "bg-white text-muted-foreground border hover:border-accent"
+						}`}>
+						{cat}
+					</button>
+				))}
+			</div>
+
+			{/* Carousel */}
+			<div className="relative mt-20 px-4">
+				<div className="relative max-w-5xl mx-auto overflow-hidden rounded-3xl shadow-2xl">
+					<AnimatePresence mode="wait">
+						<motion.div
+							key={filtered[index]?.id}
+							initial={{ opacity: 0, x: 80 }}
+							animate={{ opacity: 1, x: 0 }}
+							exit={{ opacity: 0, x: -80 }}
+							transition={{ duration: 0.6, ease: "easeInOut" }}
+							className="relative aspect-[16/9]">
+							{filtered[index]?.type === "image" ? (
+								<img
+									src={filtered[index]?.src}
+									alt={filtered[index]?.title}
+									className="absolute inset-0 w-full h-full object-cover"
+								/>
+							) : (
+								<video
+									src={filtered[index]?.src}
+									className="absolute inset-0 w-full h-full object-cover"
+									autoPlay
+									muted
+									loop
+									playsInline
+								/>
+							)}
+
+							{/* Overlay */}
+							<div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-8 flex flex-col justify-end">
+								<h3 className="text-white text-2xl font-display font-bold mb-3">
+									{filtered[index]?.title}
+								</h3>
+
+								<div className="flex flex-wrap gap-2">
+									{filtered[index]?.tags.map((tag) => (
+										<Badge
+											key={tag}
+											className="bg-accent/90 text-primary font-semibold">
+											{tag}
+										</Badge>
+									))}
+								</div>
+							</div>
+						</motion.div>
+					</AnimatePresence>
+
+					{/* Arrows */}
+					{total > 1 && (
+						<>
+							<button
+								onClick={prev}
+								className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow">
+								<ArrowLeft />
+							</button>
+							<button
+								onClick={next}
+								className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow">
+								<ArrowRight />
+							</button>
+						</>
+					)}
+				</div>
+
+				{/* Dots */}
+				{total > 1 && (
+					<div className="flex justify-center gap-3 mt-6">
+						{filtered.map((_, i) => (
+							<button
+								key={i}
+								onClick={() => setIndex(i)}
+								className={`w-3 h-3 rounded-full transition ${
+									i === index
+										? "bg-accent scale-110"
+										: "bg-gray-400 hover:bg-gray-500"
+								}`}
+							/>
+						))}
+					</div>
+				)}
+			</div>
+		</section>
+	);
 }
